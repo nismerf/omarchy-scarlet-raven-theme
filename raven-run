@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -eu
+case "${1:-}" in
+    imp|anvil|veritas) slot=$1 ;;
+    *) echo 'Usage: raven-run {imp|anvil|veritas} COMMAND [ARG ...]' >&2; exit 2 ;;
+esac
+shift
+(( $# )) || { echo 'Supply a foreground command.' >&2; exit 2; }
+: "${XDG_RUNTIME_DIR:?Run inside your desktop session}"
+# The parent holds the lock. A detached grandchild cannot keep the banner up.
+exec flock --shared --close -- "$XDG_RUNTIME_DIR/scarlet-raven-$slot.lock" "$@"

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "nismerf.scarlet-raven",
+  "version": "1.1.0",
+  "name": "Scarlet Raven",
+  "author": "nismerf",
+  "description": "Three painted standards catch the breeze while local jobs run.",
+  "kinds": ["service"],
+  "entryPoints": {"service": "Raven.qml"}
+}

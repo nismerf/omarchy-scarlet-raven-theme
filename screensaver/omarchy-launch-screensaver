@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Scarlet Raven | Flight
+if [[ $(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null) == scarlet-raven ]]; then
+    raven="$HOME/.local/share/nismerf-scarlet-raven/screensaver"
+    if [[ -s "$raven/Raven.qml" && -s "$raven/raven.mp4" ]] && command -v quickshell >/dev/null; then
+        case "${1:-}" in
+            -h|--help) printf '%s\n' 'Scarlet Raven | Flight. Move the pointer or press any key to return.'; exit 0 ;;
+            force|--force) ;;
+            *) [[ ! -e "$HOME/.local/state/omarchy/toggles/screensaver-off" ]] || exit 0 ;;
+        esac
+        [[ $(timeout 2 omarchy-shell lock isLocked 2>/dev/null) == false ]] || exit 0
+        exec quickshell -n -p "$raven/Raven.qml"
+    fi
+fi
+exec /usr/share/omarchy/bin/omarchy-launch-screensaver "$@"
