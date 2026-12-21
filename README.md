@@ -62,35 +62,32 @@ The inert copy in `~/.local/share/nismerf-scarlet-raven` can be archived separat
 
 ## Make the banners respond to your agents
 
-The optional Quickshell service overlays the painted flags while this wallpaper is visible. It waits for the intro to finish. It uses local file locks in the desktop session and needs `flock` from util-linux, `jq`, Omarchy's plugin commands and OWE. It reads no chats or agent output and sends no network requests.
+The violet horns are on the left, the amber hammer in the centre and the teal eye on the right. With reduced motion, look for a highlight on the crest.
+
+**Upgrading from 1.0** — Switch the old slot arguments to `violet`, `amber` and `teal` in left-to-right order. Disable and remove the old plugin with `omarchy-plugin-disable nismerf.scarlet-raven` and `omarchy-plugin-remove nismerf.scarlet-raven` before enabling this version. Keep your earlier archive for rollback.
+
+Download and unpack the [complete edition](https://github.com/nismerf/omarchy-scarlet-raven-theme/releases/latest/download/scarlet-raven-complete.tar.gz) for the optional hooks. The registry installs the palette, wallpaper and intro separately. Use Omarchy Shell with OWE, Quickshell, jq and util-linux. Review the scripts first. From the folder containing `raven-run`, enable the plugin once and try three overlapping jobs.
 
 ```bash
-chmod +x ./raven-run
 bash enable-banners.sh
-./raven-run imp sleep 8
+bash raven-run violet sleep 24 &
+bash raven-run amber sleep 16 &
+bash raven-run teal sleep 8 &
+wait
 ```
 
-Watch the left flag during the eight-second test. With reduced motion, watch for a crest highlight. The first test can take a few seconds while the desktop settles.
+Uncover the desktop after the opening finishes. The lights or flags should drop out one by one. [Connect an agent or build command](HOOKS.md) to keep the same colours across all three themes.
 
-| Slot | Flag | Example assignment |
-|---|---|---|
-| `imp` | Left, violet horns | Planner |
-| `anvil` | Centre, amber hammer | Builder |
-| `veritas` | Right, teal eye | Reviewer |
+### Wallpaper and opening
 
-Put `./raven-run SLOT` before a foreground command. Replace `sleep 8` with your agent CLI and its arguments. For an agent with task hooks, wrap the command that runs one task. Wrapping an interactive agent session keeps the flag up for the whole session, even while waiting for input.
+Use `backgrounds/1-scarlet-raven.png` with `backgrounds/intros/1-scarlet-raven.mp4`. Switch from another theme with background intros enabled. The plugin waits for that exact still. If the indicators stay dark, check the selected image and movie.
 
 ```bash
-./raven-run anvil cargo build
-./raven-run veritas cargo test
+omarchy-shell shell selectedBackground
+omarchy-theme-bg-boot-intro --resolve-only
 ```
 
-The wrapper passes through the command's exit status. Jobs can share a flag until the last job exits. The service checks every 1.2 seconds, so short jobs can pass unseen. A raised flag means a command is running. It makes no claim about success. The small lock files may stay behind after a job finishes. Their existence alone does not light a flag.
-
-For an agent on another machine, wrap the local command that waits for that remote job. Set the slot on the desktop where the flags are visible. Avoid passing credentials in command arguments.
-
-Disable the overlay with `omarchy-plugin-disable nismerf.scarlet-raven`. To remove it, use `omarchy-plugin-remove nismerf.scarlet-raven`. The painting, opening and screensaver work independently. If you already have a Scarlet Raven overlay, keep only one enabled.
-
+Disable activity with `omarchy-plugin-disable nismerf.scarlet-raven`. The wallpaper and intro work independently.
 
 ## License
 

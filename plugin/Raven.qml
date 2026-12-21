@@ -10,7 +10,7 @@ Item {
     property var shell: null
     readonly property string dir: Quickshell.env("HOME") + "/.local/state/omarchy/current/"
     readonly property string still: dir + "theme/backgrounds/1-scarlet-raven.png"
-    readonly property var names: ["imp","anvil","veritas"]
+    readonly property var names: ["violet","amber","teal"]
     property var states: [-1,-1,-1]
     property bool selected: false
     readonly property bool activeTheme: selected && !(shell && shell.sessionLocked)
@@ -79,7 +79,7 @@ Item {
                 id: request
                 property int started: -1
                 command: ["flock", "-n", "-E", "77", "--",
-                          probe.runtime + "/scarlet-raven-" + probe.modelData + ".lock", "/usr/bin/true"]
+                          probe.runtime + "/omarchy-job-" + probe.modelData + ".lock", "/usr/bin/true"]
                 onExited: function(code, status) {
                     if (started === root.generation && root.showBanners)
                         probe.setStatus(code === 77 ? 1 : (code === 0 ? 0 : -1))

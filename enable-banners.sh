@@ -15,7 +15,7 @@ if [[ -e $dest || -L $dest ]]; then
 fi
 mkdir -p "$(dirname "$dest")"
 work=$(mktemp -d "$(dirname "$dest")/.nobori-XXXXXXXX")
-for f in manifest.json Raven.qml Banners.qml Arrival.js Layout.js breeze.frag.qsb anvil-patch.png imp-patch.png veritas-patch.png anvil.png imp.png veritas.png; do
+for f in manifest.json Raven.qml Banners.qml Arrival.js Layout.js breeze.frag.qsb amber-patch.png violet-patch.png teal-patch.png amber.png violet.png teal.png; do
   install -m644 "plugin/$f" "$work/"
 done
 omarchy-plugin-validate "$work"
