@@ -2,7 +2,7 @@
 
 A raven banks through battlefield smoke and emerges as a brushstroke on paper. Three standards on the ridge can catch the wind as your agents work.
 
-![Scarlet Raven with a parchment-bordered terminal showing the palette](preview.png)
+![Scarlet Raven on Omarchy with an ink raven carrying a sword beneath a red sun, theme notes in Omawrite, source in Neovim and a frame from the intro in mpv](preview.png)
 
 **[Download Scarlet Raven with Flight and the agent banners](https://github.com/nismerf/omarchy-scarlet-raven-theme/releases/latest/download/scarlet-raven-complete.tar.gz)**
 
